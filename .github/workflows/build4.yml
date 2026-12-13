@@ -51,44 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           git -C kernel submodule update --init --recursive --remote
-
-      - name: Fix NoMount unused variable
-        working-directory: kernel
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          python3 - <<'PY'
-          from pathlib import Path
-
-          path = Path("fs/nomount/nomount.c")
-
-          if not path.is_file():
-              raise SystemExit(f"ERROR: {path} not found")
-
-          source = path.read_text()
-          declaration = "static struct kobject *mod_kobj_parent_backup;"
-          replacement = (
-              "#ifdef MODULE\n"
-              "static struct kobject *mod_kobj_parent_backup;\n"
-              "#endif"
-          )
-
-          count = source.count(declaration)
-
-          if count != 1:
-              raise SystemExit(
-                  f"ERROR: Expected one declaration, found {count}"
-              )
-
-          source = source.replace(declaration, replacement, 1)
-          path.write_text(source)
-
-          print("NoMount unused-variable fix applied.")
-          PY
-
-          git diff --check
-          git diff -- fs/nomount/nomount.c
+          
       - name: Patch module CRC verification
         working-directory: kernel
         run: |
