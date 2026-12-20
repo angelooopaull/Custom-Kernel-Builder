@@ -167,7 +167,7 @@ jobs:
           grep -q '^CONFIG_KSU_SUSFS_SUS_MAP=y$' out/.config
 
           grep -q '^CONFIG_MODVERSIONS=y$' out/.config
-          grep -q '^CONFIG_LOCALVERSION="-perf-gcbd2ed85b026"$' out/.config
+          grep -q '^CONFIG_LOCALVERSION="-perf-gfd6d72d2f970"$' out/.config
           grep -q '^# CONFIG_LOCALVERSION_AUTO is not set$' out/.config
 
       - name: Build uncompressed Image
