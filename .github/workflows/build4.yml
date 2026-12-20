@@ -147,7 +147,7 @@ jobs:
 
           scripts/config --file out/.config \
             --enable MODVERSIONS \
-            --set-str LOCALVERSION "-perf-gcbd2ed85b026" \
+            --set-str LOCALVERSION "-perf-gfd6d72d2f970" \
             --disable LOCALVERSION_AUTO
 
           make O=out olddefconfig
