@@ -87,27 +87,37 @@ Apply from the kernel source root:  patch -p1 < bakasu-manual-hooks.patch
  /*
   * sys_execve() executes a new program.
   */
-@@ -1900,7 +1909,20 @@
- 			      struct user_arg_ptr envp,
- 			      int flags)
- {
-+#ifdef CONFIG_KSU_MANUAL_HOOK
-+	int retval;
-+
-+	ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
-+
-+	retval = __do_execve_file(fd, filename, argv, envp, flags, NULL);
-+
-+	ksu_handle_post_execveat(&fd, &filename, &argv, &envp,
-+				 &flags, &retval);
-+
-+	return retval;
-+#else
- 	return __do_execve_file(fd, filename, argv, envp, flags, NULL);
-+#endif
- }
+@@ -1738,6 +1747,11 @@ static int __do_execve_file(int fd, struct filename *filename,
+ 	struct files_struct *displaced;
+ 	int retval;
  
- int do_execve_file(struct file *file, void *__argv, void *__envp)
+ 	if (IS_ERR(filename))
+ 		return PTR_ERR(filename);
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	if (filename)
++		ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
++#endif
++
+@@ -1867,5 +1881,10 @@
+ 	free_bprm(bprm);
+ 	kfree(pathbuf);
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	if (filename)
++		ksu_handle_post_execveat(&fd, &filename, &argv, &envp,
++					 &flags, &retval);
++#endif
+ 	if (filename)
+ 		putname(filename);
+@@ -1892,4 +1911,9 @@ out_ret:
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	if (filename)
++		ksu_handle_post_execveat(&fd, &filename, &argv, &envp,
++					 &flags, &retval);
++#endif
+ 	if (filename)
+ 		putname(filename);
+ 	return retval;
 --- a/fs/open.c
 +++ b/fs/open.c
 @@ -451,8 +451,17 @@ long do_faccessat(int dfd, const char __user *filename, int mode)
