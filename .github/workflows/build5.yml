@@ -78,6 +78,24 @@ jobs:
 
           git diff --check
 
+      - name: Apply SUSFS and backports patch
+        working-directory: kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PATCH_URL="https://raw.githubusercontent.com/angelooopaull/Custom-Kernel-Builder/refs/heads/main/SuSFS-lineage-24.0.patch"
+          PATCH_FILE="/tmp/SuSFS-lineage-24.0.patch"
+
+          curl -fL --retry 3 "$PATCH_URL" -o "$PATCH_FILE"
+
+          echo "Checking patch compatibility..."
+          git apply --check "$PATCH_FILE"
+
+          echo "Applying SUSFS patch..."
+          git apply "$PATCH_FILE"
+
+          echo "SUSFS patch applied successfully."
       - name: Check source formatting
         working-directory: kernel
         run: |
