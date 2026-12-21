@@ -150,13 +150,13 @@ jobs:
           make O=out olddefconfig
 
           echo "=== Final kernel configuration ==="
-          grep -E '^CONFIG_(KSU|KSU_MANUAL_HOOK|KSU_MANUAL_HOOK_AUTO_INPUT_HOOK|KSU_MANUAL_HOOK_AUTO_SETUID_HOOK|KSU_MANUAL_HOOK_AUTO_INITRC_HOOK|MODVERSIONS|LOCALVERSION|LOCALVERSION_AUTO)=' out/.config
+          grep -E '^CONFIG_(KSU|KSU_MANUAL_HOOK|KSU_MANUAL_HOOK_AUTO_INPUT_HOOK|MODVERSIONS|LOCALVERSION|LOCALVERSION_AUTO)=' out/.config
 
           grep -q '^CONFIG_KSU=y$' out/.config
           grep -q '^CONFIG_KSU_MANUAL_HOOK=y$' out/.config
           grep -q '^CONFIG_KSU_MANUAL_HOOK_AUTO_INPUT_HOOK=y$' out/.config
           grep -q '^CONFIG_MODVERSIONS=y$' out/.config
-          grep -q '^CONFIG_LOCALVERSION="-perf-gcbd2ed85b026"$' out/.config
+          grep -q '^CONFIG_LOCALVERSION="-perf-gfd6d72d2f970"$' out/.config
           grep -q '^# CONFIG_LOCALVERSION_AUTO is not set$' out/.config
       - name: Build uncompressed Image
         working-directory: kernel
