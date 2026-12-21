@@ -43,8 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth=1 --recurse-submodules \
-            https://github.com/angelooopaull/android_kernel_samsung_sm6115.git kernel \
-            kernel
+            https://github.com/angelooopaull/android_kernel_samsung_sm6115.git kernel
           
       - name: Disable automatic kernel version suffix
         working-directory: kernel
