@@ -46,11 +46,6 @@ jobs:
             --branch lineage-24.0 \
             https://github.com/robot360-upload/android_kernel_samsung_sm6115 \
             kernel
-
-      - name: Update and Initialize Git submodules
-        run: |
-          set -euo pipefail
-          git -C kernel submodule update --init --recursive --remote
           
       - name: Disable automatic kernel version suffix
         working-directory: kernel
