@@ -1,4 +1,4 @@
-name: Build SM6115 Kernel With BakaSU, NoMount and SUSFS
+name: Build SM6115 Kernel With BakaSU, NoMount and SuSFS1
 
 on:
   workflow_dispatch:
