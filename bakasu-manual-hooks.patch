@@ -88,7 +88,7 @@ Apply from the kernel source root:  patch -p1 < bakasu-manual-hooks.patch
  /*
   * sys_execve() executes a new program.
   */
-@@ -1738,6 +1747,11 @@ static int __do_execve_file(int fd, struct filename *filename,
+@@ -1738,6 +1748,11 @@ static int __do_execve_file(int fd, struct filename *filename,
  	if (IS_ERR(filename))
  		return PTR_ERR(filename);
 
@@ -100,7 +100,7 @@ Apply from the kernel source root:  patch -p1 < bakasu-manual-hooks.patch
  	/*
  	 * We move the actual failure in case of RLIMIT_NPROC excess from
  	 * set*uid() to execve() because too many poorly written programs
-@@ -1867,5 +1881,10 @@
+@@ -1867,4 +1882,9 @@
  	free_bprm(bprm);
  	kfree(pathbuf);
 +#ifdef CONFIG_KSU_MANUAL_HOOK
@@ -110,7 +110,7 @@ Apply from the kernel source root:  patch -p1 < bakasu-manual-hooks.patch
 +#endif
  	if (filename)
  		putname(filename);
-@@ -1892,4 +1911,9 @@ out_ret:
+@@ -1892,3 +1912,8 @@ out_ret:
 +#ifdef CONFIG_KSU_MANUAL_HOOK
 +	if (filename)
 +		ksu_handle_post_execveat(&fd, &filename, &argv, &envp,
