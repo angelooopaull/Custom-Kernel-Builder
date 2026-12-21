@@ -42,9 +42,8 @@ jobs:
       - name: Clone Custom Kernel Source
         run: |
           set -euo pipefail
-          git clone --depth=1 \
-            --branch lineage-24.0 \
-            https://github.com/robot360-upload/android_kernel_samsung_sm6115 \
+          git clone --depth=1 --recurse-submodules \
+            https://github.com/angelooopaull/android_kernel_samsung_sm6115.git kernel \
             kernel
           
       - name: Disable automatic kernel version suffix
