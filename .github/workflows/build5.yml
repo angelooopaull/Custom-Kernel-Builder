@@ -77,7 +77,23 @@ jobs:
           PY
 
           git diff --check
+      - name: Install BakaSU
+        working-directory: kernel
+        shell: bash
+        run: |
+          set -euo pipefail
 
+          curl -fLSs \
+            "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" \
+            | bash
+
+          test -f drivers/kernelsu/Kconfig
+          grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig
+      - name: Install NoMount
+        working-directory: kernel
+        run: |
+          set -euo pipefail
+          curl -fLSs https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
       - name: Apply SUSFS and backports patch
         working-directory: kernel
         shell: bash
