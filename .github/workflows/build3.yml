@@ -91,11 +91,6 @@ jobs:
 
           test -f drivers/kernelsu/Kconfig
           grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig
-      - name: Install NoMount
-        working-directory: kernel
-        run: |
-          set -euo pipefail
-          curl -fLSs https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
       - name: Replace namespace.c
         working-directory: kernel
         run: |
@@ -148,10 +143,8 @@ jobs:
             --enable KSU \
             --enable KSU_MANUAL_HOOK \
             --enable KSU_MANUAL_HOOK_AUTO_INPUT_HOOK \
-            --enable KSU_MANUAL_HOOK_AUTO_SETUID_HOOK \
-            --enable KSU_MANUAL_HOOK_AUTO_INITRC_HOOK \
             --enable MODVERSIONS \
-            --set-str LOCALVERSION "-perf-gcbd2ed85b026" \
+            --set-str LOCALVERSION "-perf-gfd6d72d2f970" \
             --disable LOCALVERSION_AUTO
 
           make O=out olddefconfig
